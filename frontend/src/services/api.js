@@ -22,6 +22,7 @@ export const publicApi = {
     api.get('/public/pass', {
       headers: { Authorization: `Bearer ${guestToken}` },
     }),
+  uploadPhoto: (formData) => api.post('/public/upload-photo', formData),
 };
 
 export const authApi = {
@@ -59,6 +60,8 @@ export const adminApi = {
   updateSettings: (data) => api.put('/admin/settings', data),
   downloadQRPng: () => api.get('/admin/common-qr/download/png', { responseType: 'blob' }),
   downloadQRPdf: () => api.get('/admin/common-qr/download/pdf', { responseType: 'blob' }),
+  getPhotos: () => api.get('/admin/photos'),
+  deletePhoto: (id) => api.delete(`/admin/photos/${id}`),
 };
 
 export default api;

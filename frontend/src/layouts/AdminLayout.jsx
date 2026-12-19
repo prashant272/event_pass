@@ -8,6 +8,7 @@ import {
   CalendarDays,
   History,
   Settings,
+  Image as ImageIcon,
   LogOut,
   Menu,
   X,
@@ -21,6 +22,7 @@ const navItems = [
   { to: '/admin/guests', label: 'Guests', icon: Users },
   { to: '/admin/tables', label: 'Tables & Seating', icon: Armchair },
   { to: '/admin/events', label: 'Events', icon: CalendarDays },
+  { to: '/admin/photos', label: 'Photo Uploads', icon: ImageIcon },
   { to: '/admin/logs', label: 'Scan History', icon: History },
   { to: '/admin/settings', label: 'Settings', icon: Settings },
 ];

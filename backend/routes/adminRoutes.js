@@ -49,4 +49,8 @@ router.get('/audit-logs', requireRole('super_admin'), adminController.getAuditLo
 router.get('/settings', adminController.getSettings);
 router.put('/settings', requireRole('super_admin'), adminController.updateSettings);
 
+// Photo Submissions
+router.get('/photos', adminController.getPhotoSubmissions);
+router.delete('/photos/:id', adminController.deletePhotoSubmission);
+
 module.exports = router;

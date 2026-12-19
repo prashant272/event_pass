@@ -7,6 +7,7 @@ const CommonQR = require('../models/CommonQR');
 const ScanLog = require('../models/ScanLog');
 const AuditLog = require('../models/AuditLog');
 const Setting = require('../models/Setting');
+const PhotoSubmission = require('../models/PhotoSubmission');
 const { logAudit } = require('../utils/helpers');
 
 exports.getDashboardStats = async (req, res, next) => {
@@ -230,6 +231,27 @@ exports.getSettings = async (req, res, next) => {
   }
 };
 
+exports.getPhotoSubmissions = async (req, res, next) => {
+  try {
+    const photos = await PhotoSubmission.find().sort({ createdAt: -1 });
+    res.json({ success: true, data: photos });
+  } catch (error) {
+    next(error);
+  }
+};
+
+exports.deletePhotoSubmission = async (req, res, next) => {
+  try {
+    const photo = await PhotoSubmission.findByIdAndDelete(req.params.id);
+    if (!photo) {
+      return res.status(404).json({ success: false, message: 'Photo not found' });
+    }
+    res.json({ success: true, message: 'Photo record deleted' });
+  } catch (error) {
+    next(error);
+  }
+};
+
 exports.updateSettings = async (req, res, next) => {
   try {
     const { requireOtpForReturning, allowDuplicateMobile, customFields } = req.body;
@@ -246,6 +268,27 @@ exports.updateSettings = async (req, res, next) => {
     await logAudit(req.admin, 'UPDATE_SETTINGS', 'Setting', settings._id, 'Updated system & custom fields settings', req.ip);
 
     res.json({ success: true, data: settings });
+  } catch (error) {
+    next(error);
+  }
+};
+
+exports.getPhotoSubmissions = async (req, res, next) => {
+  try {
+    const photos = await PhotoSubmission.find().sort({ createdAt: -1 });
+    res.json({ success: true, data: photos });
+  } catch (error) {
+    next(error);
+  }
+};
+
+exports.deletePhotoSubmission = async (req, res, next) => {
+  try {
+    const photo = await PhotoSubmission.findByIdAndDelete(req.params.id);
+    if (!photo) {
+      return res.status(404).json({ success: false, message: 'Photo not found' });
+    }
+    res.json({ success: true, message: 'Photo record deleted' });
   } catch (error) {
     next(error);
   }

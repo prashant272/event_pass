@@ -4,6 +4,8 @@ const Guest = require('../models/Guest');
 const CommonQR = require('../models/CommonQR');
 const ScanLog = require('../models/ScanLog');
 const Setting = require('../models/Setting');
+const PhotoSubmission = require('../models/PhotoSubmission');
+const { uploadToR2 } = require('../services/r2Service');
 const { generateGuestId, generateOTP, maskMobile, normalizeMobile } = require('../utils/helpers');
 
 const getActiveEvent = async () => {
@@ -290,3 +292,32 @@ function formatGuestPass(guest) {
       : null,
   };
 }
+
+exports.uploadGuestPhoto = async (req, res, next) => {
+  try {
+    const { name, mobile } = req.body;
+    if (!name || !name.trim()) {
+      return res.status(400).json({ success: false, message: 'Name is required' });
+    }
+    if (!req.file) {
+      return res.status(400).json({ success: false, message: 'Please select a photo to upload' });
+    }
+
+    const { key, url } = await uploadToR2(req.file.buffer, req.file.originalname, req.file.mimetype);
+
+    const submission = await PhotoSubmission.create({
+      name: name.trim(),
+      mobile: mobile ? mobile.trim() : '',
+      photoUrl: url,
+      r2Key: key,
+    });
+
+    res.status(201).json({
+      success: true,
+      message: 'Photo uploaded successfully!',
+      data: submission,
+    });
+  } catch (error) {
+    next(error);
+  }
+};
